@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Wrapped delle Farfalle</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Quattordici persone, una chat, nessuno puntuale. Il 2026 delle Farfalle, svelato una schermata alla volta.">
+<meta name="theme-color" content="#ff5a1f">
+<link rel="icon" type="image/png" sizes="32x32" href="icona-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icona-512.png">
+<link rel="apple-touch-icon" href="icona-180.png">
+<meta name="apple-mobile-web-app-title" content="Farfalle">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://sambrosio17.github.io/farfalle/">
+<meta property="og:title" content="Wrapped delle Farfalle 2026">
+<meta property="og:description" content="Quattordici persone, una chat, nessuno puntuale. Il 2026 delle Farfalle, svelato una schermata alla volta.">
+<meta property="og:image" content="https://sambrosio17.github.io/farfalle/condivisione.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Farfalle 2026, il Wrapped del gruppo">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<style id="gs">
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:#ff5a1f;color:#17092b;font:500 18px/1.4 Rubik,system-ui,sans-serif;overflow:hidden}
+#gc{position:fixed;left:50%;top:27%;width:min(92vw,60vh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,#17092b 38%,#c8b5ff 38.5% 58%,#ff5a1f 58.5% 78%,#c8b5ff 78.5% 99.5%,transparent)}
+#gc svg{position:absolute;inset:39%;width:22%;height:22%;fill:#ff5a1f}#gc path{transform-origin:110px 88px;animation:ga 1.9s ease-in-out infinite}@keyframes ga{50%{transform:scaleX(.45)}}
+#gf{position:relative;max-width:520px;height:100%;margin:auto;padding:24px 24px max(34px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:flex-end;gap:12px}
+h1{font:800 min(14vw,72px)/1 Unbounded,Rubik,sans-serif;letter-spacing:-.04em;margin:0}label{font-weight:700}
+.gi{display:flex;background:#fff;border-radius:18px;overflow:hidden}.gi:focus-within{outline:3px solid #17092b;outline-offset:3px}
+input{flex:1;min-width:0;border:0;background:none;padding:16px 18px;font:500 20px Rubik,sans-serif;color:#17092b;outline:0}
+button{font:700 18px Rubik,sans-serif;border:0;cursor:pointer;min-height:44px;color:#17092b;background:none;padding:0 16px}button:focus-visible{outline:3px solid #17092b;outline-offset:3px}
+#ge{background:#17092b;color:#fff;border-radius:30px;min-height:54px}#ge:disabled{opacity:.7;cursor:default}#gm{margin:0;min-height:1.4em}
+.no{animation:gn .4s}@keyframes gn{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<div id="gc" aria-hidden="true"><svg viewBox="0 0 220 170"><path d="M110 88C50-10-10 22 12 72c12 30 58 34 98 16-40 18-68 42-50 64 20 18 42-12 50-64Z"/><path d="M110 88c60-98 120-66 98-16-12 30-58 34-98 16 40 18 68 42 50 64-20 18-42-12-50-64Z"/></svg></div>
+<form id="gf"><h1>Farfalle<br>2026</h1><label for="gp">Qual è la parola d'ordine?</label>
+<div class="gi"><input id="gp" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required><button type="button" id="gv" aria-pressed="false">Mostra</button></div>
+<button id="ge">Entra</button><p id="gm" role="status"></p></form>
+<script>{
+// La pagina vera e le illustrazioni sono cifrate (AES-GCM, chiave PBKDF2 dalla parola d'ordine)
+const SALE='w03uxLMqBKCyaOe2CRgXjg==',GIRI=600000,$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const norma=s=>s.normalize('NFKC').replace(/[\u2018\u2019]/g,"'").trim().toLowerCase().replace(/\s+/g,' ');
+const attesa=t=>new Promise(r=>setTimeout(r,t));
+const prendi=async u=>{for(let k=0;;k++)try{const r=await fetch(u);if(!r.ok)throw Error(r.status);return await r.arrayBuffer()}catch(e){if(k>2)throw e;await attesa(500*2**k)}};
+const apri=(k,b)=>crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(b,0,12)},k,new Uint8Array(b,12));
+const chiaveDi=async p=>new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:un(SALE),iterations:GIRI},await crypto.subtle.importKey('raw',new TextEncoder().encode(norma(p)),'PBKDF2',false,['deriveBits']),256));
+const G='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+let dati=null;const scarica=()=>dati??=prendi('dati.bin').catch(e=>{dati=null;throw e});
+const entra=async raw=>{const b=await scarica(),k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);let c;try{c=await apri(k,b)}catch{return false}
+const{html,mappa}=JSON.parse(new TextDecoder().decode(c)),P={},U={};
+const url=n=>P[n]??=(async()=>U[n]=URL.createObjectURL(new Blob([await apri(k,await prendi(mappa[n]))],{type:'image/webp'})))().catch(e=>{delete P[n];throw e});
+const metti=(e,n)=>url(n).then(u=>{if(e.src?.endsWith('#'+n))e.src=u},()=>e.dispatchEvent(new Event('error')));
+const io=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){io.unobserve(x.target);metti(x.target,x.target.src.split('#')[1])}}));
+const cerca=r=>{for(const e of r.querySelectorAll('img[src^="'+G+'"]'))io.observe(e);for(const e of r.querySelectorAll('[style*="'+G+'"]')){const n=e.getAttribute('style').match(/#(volti-\d\.webp)/)[1];url(n).then(u=>e.setAttribute('style',e.getAttribute('style').replace(G+'#'+n,u)),()=>{})}};
+window.__IMG={html:h=>h.replace(/immagini\/([\w-]+\.webp)/g,(_,n)=>U[n]||G+'#'+n),url:u=>url(u.split('/').pop())};
+const d=new DOMParser().parseFromString(html,'text/html'),s=d.querySelector('body script');s.remove();
+$('gs').remove();document.head.append(...[...d.querySelectorAll('style')].map(e=>document.importNode(e,true)));document.body.replaceChildren(...[...d.body.childNodes].map(e=>document.importNode(e,true)));
+new MutationObserver(l=>l.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType==1&&n.isConnected)cerca(n.parentNode)}))).observe(document.body,{childList:true,subtree:true});
+const z=document.createElement('script');z.textContent=s.textContent;document.body.append(z);return true};
+const salvata=()=>{try{return sessionStorage.farfalle}catch{}},K='farfalle';
+$('gv').onclick=()=>{const v=$('gp').type=='password';$('gp').type=v?'text':'password';$('gv').textContent=v?'Nascondi':'Mostra';$('gv').setAttribute('aria-pressed',v);$('gp').focus()};
+$('gf').onsubmit=async e=>{e.preventDefault();const b=$('ge'),m=$('gm');b.disabled=true;b.textContent='Un attimo…';m.textContent='';try{const raw=await chiaveDi($('gp').value);if(await entra(raw)){try{sessionStorage[K]=btoa(String.fromCharCode(...raw))}catch{}return}m.textContent='Non è questa. Riprova.';const g=$('gf').querySelector('.gi');g.classList.remove('no');void g.offsetWidth;g.classList.add('no');$('gp').select()}catch(x){console.error(x);m.textContent='Non riesco a caricare. Controlla la connessione e riprova.'}b.disabled=false;b.textContent='Entra'};
+if(!self.crypto?.subtle){$('ge').disabled=true;$('gm').textContent='Apri il link con https o aggiorna il browser.'}else{scarica().catch(()=>{});const s=salvata();if(s)entra(un(s)).then(ok=>{if(!ok)sessionStorage.removeItem(K)},()=>{})}
+}</script></body></html>
