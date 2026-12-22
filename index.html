@@ -40,7 +40,7 @@ button{font:700 18px Rubik,sans-serif;border:0;cursor:pointer;min-height:44px;co
 <button id="ge">Entra</button><p id="gm" role="status"></p></form>
 <script>{
 // La pagina vera e le illustrazioni sono cifrate (AES-GCM, chiave PBKDF2 dalla parola d'ordine)
-const SALE='w03uxLMqBKCyaOe2CRgXjg==',GIRI=600000,$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const SALE='3+NG833hnuv1B16mVoZXpQ==',GIRI=600000,$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const norma=s=>s.normalize('NFKC').replace(/[\u2018\u2019]/g,"'").trim().toLowerCase().replace(/\s+/g,' ');
 const attesa=t=>new Promise(r=>setTimeout(r,t));
 const prendi=async u=>{for(let k=0;;k++)try{const r=await fetch(u);if(!r.ok)throw Error(r.status);return await r.arrayBuffer()}catch(e){if(k>2)throw e;await attesa(500*2**k)}};
@@ -54,10 +54,11 @@ const url=n=>P[n]??=(async()=>U[n]=URL.createObjectURL(new Blob([await apri(k,aw
 const metti=(e,n)=>url(n).then(u=>{if(e.src?.endsWith('#'+n))e.src=u},()=>e.dispatchEvent(new Event('error')));
 const io=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){io.unobserve(x.target);metti(x.target,x.target.src.split('#')[1])}}));
 const cerca=r=>{for(const e of r.querySelectorAll('img[src^="'+G+'"]'))io.observe(e);for(const e of r.querySelectorAll('[style*="'+G+'"]')){const n=e.getAttribute('style').match(/#(volti-\d\.webp)/)[1];url(n).then(u=>e.setAttribute('style',e.getAttribute('style').replace(G+'#'+n,u)),()=>{})}};
-window.__IMG={html:h=>h.replace(/immagini\/([\w-]+\.webp)/g,(_,n)=>U[n]||G+'#'+n),url:u=>url(u.split('/').pop())};
+const segui=x=>new MutationObserver(l=>l.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType==1&&n.isConnected)cerca(n.parentNode)}))).observe(x.body,{childList:true,subtree:true});
+window.__IMG={html:h=>h.replace(/immagini\/([\w-]+\.webp)/g,(_,n)=>U[n]||G+'#'+n),url:u=>url(u.split('/').pop()),per:x=>{segui(x);return window.__IMG}};window.__SRC=html;
 const d=new DOMParser().parseFromString(html,'text/html'),s=d.querySelector('body script');s.remove();
 $('gs').remove();document.head.append(...[...d.querySelectorAll('style')].map(e=>document.importNode(e,true)));document.body.replaceChildren(...[...d.body.childNodes].map(e=>document.importNode(e,true)));
-new MutationObserver(l=>l.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType==1&&n.isConnected)cerca(n.parentNode)}))).observe(document.body,{childList:true,subtree:true});
+segui(document);
 const z=document.createElement('script');z.textContent=s.textContent;document.body.append(z);return true};
 const salvata=()=>{try{return sessionStorage.farfalle}catch{}},K='farfalle';
 $('gv').onclick=()=>{const v=$('gp').type=='password';$('gp').type=v?'text':'password';$('gv').textContent=v?'Nascondi':'Mostra';$('gv').setAttribute('aria-pressed',v);$('gp').focus()};
