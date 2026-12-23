@@ -40,7 +40,7 @@ button{font:700 18px Rubik,sans-serif;border:0;cursor:pointer;min-height:44px;co
 <button id="ge">Entra</button><p id="gm" role="status"></p></form>
 <script>{
 // La pagina vera e le illustrazioni sono cifrate (AES-GCM, chiave PBKDF2 dalla parola d'ordine)
-const SALE='3+NG833hnuv1B16mVoZXpQ==',GIRI=600000,$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const SALE='UPAoiqPd8QaVc5Vx7Q7TTQ==',GIRI=600000,$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const norma=s=>s.normalize('NFKC').replace(/[\u2018\u2019]/g,"'").trim().toLowerCase().replace(/\s+/g,' ');
 const attesa=t=>new Promise(r=>setTimeout(r,t));
 const prendi=async u=>{for(let k=0;;k++)try{const r=await fetch(u);if(!r.ok)throw Error(r.status);return await r.arrayBuffer()}catch(e){if(k>2)throw e;await attesa(500*2**k)}};
